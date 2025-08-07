@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belanjaaja - Belanja Online Terlengkap & Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-green': '#39ff14',
+                        'dark-gray': '#1a1a1a',
+                        'medium-gray': '#2d2d2d'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(57, 255, 20, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-dark-gray text-white">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-dark-gray/95 backdrop-blur-sm border-b border-neon-green/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-neon-green neon-text">Belanjaaja</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-neon-green transition-colors duration-300">Home</a>
+                        <a href="#produk" class="hover:text-neon-green transition-colors duration-300">Produk</a>
+                        <a href="#promo" class="hover:text-neon-green transition-colors duration-300">Promo</a>
+                        <a href="#tentang" class="hover:text-neon-green transition-colors duration-300">Tentang</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="register.html" class="bg-neon-green text-dark-gray px-6 py-2 rounded-full font-semibold hover:bg-neon-green/80 transition-all duration-300 glow-effect">
+                        Masuk
+                      </a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-20 pb-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl md:text-7xl font-bold">
+                            <span class="text-neon-green neon-text">Belanja</span><br>
+                            <span class="text-white">Lebih Mudah</span><br>
+                            <span class="text-neon-green neon-text">Lebih Hemat!</span>
+                        </h1>
+                        <p class="text-xl text-gray-300 leading-relaxed">
+                            Temukan jutaan produk berkualitas dengan harga terbaik. Gratis ongkir, cashback melimpah, dan pengalaman belanja yang tak terlupakan!
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="goToLogin bg-neon-green text-dark-gray px-10 py-4 rounded-full font-bold text-xl hover:bg-neon-green/80 transition-all duration-300 glow-effect">
+                            🛍️ Mulai Belanja Sekarang
+                          </button>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="w-96 h-96 mx-auto relative">
+                        <div class="absolute inset-0 bg-neon-green/20 rounded-full blur-3xl pulse-animation"></div>
+                        <div class="relative z-10 text-center space-y-6 p-8">
+                            <div class="text-6xl">🛒</div>
+                            <div class="space-y-2">
+                                <div class="flex justify-center items-center space-x-2">
+                                    <span class="text-3xl font-bold text-neon-green">1M+</span>
+                                    <span class="text-gray-300">Produk</span>
+                                </div>
+                                <div class="flex justify-center items-center space-x-2">
+                                    <span class="text-3xl font-bold text-neon-green">100K+</span>
+                                    <span class="text-gray-300">Customer</span>
+                                </div>
+                                <div class="flex justify-center items-center space-x-2">
+                                    <span class="text-3xl font-bold text-neon-green">⭐ 4.9</span>
+                                    <span class="text-gray-300">Rating</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-medium-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    Kenapa Pilih <span class="text-neon-green neon-text">Belanjaaja?</span>
+                </h2>
+                <p class="text-xl text-gray-300">Belanja online jadi lebih asik dengan keunggulan yang bikin nagih!</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-dark-gray rounded-2xl card-hover border border-neon-green/20">
+                    <div class="text-5xl mb-4">🚚</div>
+                    <h3 class="text-xl font-bold text-neon-green mb-2">Gratis Ongkir</h3>
+                    <p class="text-gray-300">Ongkir gratis untuk semua pesanan minimal Rp 50.000</p>
+                </div>
+                <div class="text-center p-6 bg-dark-gray rounded-2xl card-hover border border-neon-green/20">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h3 class="text-xl font-bold text-neon-green mb-2">Cashback Gede</h3>
+                    <p class="text-gray-300">Cashback hingga 20% untuk setiap pembelian</p>
+                </div>
+                <div class="text-center p-6 bg-dark-gray rounded-2xl card-hover border border-neon-green/20">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold text-neon-green mb-2">Pengiriman Kilat</h3>
+                    <p class="text-gray-300">Same day delivery untuk area Jabodetabek</p>
+                </div>
+                <div class="text-center p-6 bg-dark-gray rounded-2xl card-hover border border-neon-green/20">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-bold text-neon-green mb-2">Aman & Terpercaya</h3>
+                    <p class="text-gray-300">Jaminan uang kembali 100% kalau barang tidak sesuai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Seller Products -->
+    <section id="produk" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="text-neon-green neon-text">Best Seller</span> Products
+                </h2>
+                <p class="text-xl text-gray-300">Produk terlaris yang paling digemari customer</p>
+            </div>
+            <div id="products" class="grid md:grid-cols-3 gap-8">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section id="promo" class="py-20 bg-medium-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="text-neon-green neon-text">Promo</span> Spektakuler!
+                </h2>
+                <p class="text-xl text-gray-300">Jangan sampai kehabisan, promo terbatas!</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-r from-neon-green/20 to-transparent p-8 rounded-2xl border border-neon-green/30 card-hover">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-6xl">🔥</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-neon-green mb-2">Flash Sale 12.12</h3>
+                            <p class="text-gray-300 mb-4">Diskon hingga 80% untuk kategori fashion & elektronik</p>
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-neon-green text-dark-gray px-3 py-1 rounded-full text-sm font-bold">Berakhir dalam:</span>
+                                <span class="text-neon-green font-bold" id="countdown">05:23:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-neon-green/20 to-transparent p-8 rounded-2xl border border-neon-green/30 card-hover">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-6xl">🎁</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-neon-green mb-2">Beli 2 Gratis 1</h3>
+                            <p class="text-gray-300 mb-4">Khusus untuk produk kecantikan & perawatan kulit</p>
+                            <button class="bg-neon-green text-dark-gray px-6 py-2 rounded-full font-semibold hover:bg-neon-green/80 transition-all duration-300">
+                                Ambil Promo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-5xl font-bold mb-6">
+                Siap Belanja <span class="text-neon-green neon-text">Sekarang?</span>
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Join jutaan customer yang sudah merasakan pengalaman belanja terbaik di Belanjaaja!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="goToLogin bg-neon-green text-dark-gray px-10 py-4 rounded-full font-bold text-xl hover:bg-neon-green/80 transition-all duration-300 glow-effect">
+                    🛍️ Mulai Belanja 
+                  </button>
+                <button class="border-2 border-neon-green text-neon-green px-10 py-4 rounded-full font-bold text-xl hover:bg-neon-green hover:text-dark-gray transition-all duration-300">
+                    📞 Hubungi Kami
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray border-t border-neon-green/20 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-neon-green neon-text">Belanjaaja</h3>
+                    <p class="text-gray-300">Platform e-commerce terpercaya dengan jutaan produk berkualitas dan harga terbaik.</p>
+                    <div class="flex space-x-4">
+                        <div class="w-10 h-10 bg-neon-green/20 rounded-full flex items-center justify-center hover:bg-neon-green/40 transition-colors duration-300 cursor-pointer">
+                            <span class="text-neon-green">📘</span>
+                        </div>
+                        <div class="w-10 h-10 bg-neon-green/20 rounded-full flex items-center justify-center hover:bg-neon-green/40 transition-colors duration-300 cursor-pointer">
+                            <span class="text-neon-green">📷</span>
+                        </div>
+                        <div class="w-10 h-10 bg-neon-green/20 rounded-full flex items-center justify-center hover:bg-neon-green/40 transition-colors duration-300 cursor-pointer">
+                            <span class="text-neon-green">🐦</span>
+                        </div>
+                        <div class="w-10 h-10 bg-neon-green/20 rounded-full flex items-center justify-center hover:bg-neon-green/40 transition-colors duration-300 cursor-pointer">
+                            <span class="text-neon-green">💬</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-neon-green mb-4">Kategori</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Fashion</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Elektronik</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Kecantikan</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Rumah Tangga</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Olahraga</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-neon-green mb-4">Bantuan</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Cara Berbelanja</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Kebijakan Privasi</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Syarat & Ketentuan</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">FAQ</a>
+                        <a href="#" class="block text-gray-300 hover:text-neon-green transition-colors duration-300">Hubungi Kami</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold text-neon-green mb-4">Kontak</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-neon-green">📞</span>
+                            <span class="text-gray-300">0800-1234-5678</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-neon-green">✉️</span>
+                            <span class="text-gray-300">hello@belanjaaja.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-neon-green">📍</span>
+                            <span class="text-gray-300">Jakarta, Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-neon-green/20 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Belanjaaja. All rights reserved. Made with ❤️ in Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+<script src="landingpage_terbaru.js"></script>
+</body>
+</html>

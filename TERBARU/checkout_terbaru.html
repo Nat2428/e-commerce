@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Toko Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-900 text-white">
+    <!-- Header -->
+    <header class="bg-gray-800 border-b border-gray-700">
+      <div class="max-w-6xl mx-auto px-4 py-4">
+        <div class="flex items-center">
+          <button onclick="goBack()" class="text-gray-300 hover:text-white mr-4">
+            <a href="homepage_terbaru.html">
+              <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+          </button>
+          <h1 class="text-xl text-green-300 font-semibold">Checkout</h1>
+        </div>
+      </div>
+    </header>
+
+
+    <div class="max-w-6xl mx-auto px-4 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Alamat Pengiriman -->
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-semibold flex items-center">
+                <i class="fas fa-map-marker-alt text-green-400 mr-2"></i>
+                Alamat Pengiriman
+              </h2>
+              <button
+                onclick="changeAddress()"
+                class="text-green-400 hover:text-green-500 text-sm font-medium"
+              >
+                Ubah Alamat
+              </button>
+            </div>
+            <div
+              id="selected-address"
+              class="border rounded-lg p-4 bg-gray-700 border-green-600 shadow-sm"
+            >
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="font-medium text-green-500">
+                    Nathanael Calvin
+                    <span class="text-sm bg-green-100 px-2 py-1 rounded ml-2"
+                      >Utama</span
+                    >
+                  </p>
+                  <p class="text-gray-100 mt-1">+62 812-3456-7890</p>
+                  <p class="text-gray-100 mt-2">
+                    Jl. Sudirman No. 123, RT 01/RW 02<br />Menteng, Jakarta
+                    Pusat, DKI Jakarta 10310
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Produk yang Dibeli -->
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-shopping-bag text-green-500 mr-2"></i>
+              Produk yang Dibeli
+            </h2>
+            <div id="cart-items" class="space-y-4">
+              <!-- Cart items akan dimuat di sini -->
+            </div>
+          </div>
+
+          <!-- Opsi Pengiriman -->
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-truck text-green-500 mr-2"></i>
+              Opsi Pengiriman
+            </h2>
+            <div class="space-y-3">
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900 shipping-option"
+              >
+                <input
+                  type="radio"
+                  name="shipping"
+                  value="reguler"
+                  class="mr-3"
+                  checked
+                  onchange="updateShipping()"
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Reguler (3-5 hari)</span>
+                    <span class="text-green-600 font-semibold">Rp 15.000</span>
+                  </div>
+                  <p class="text-sm text-gray-400">
+                    Diantar oleh kurir reguler
+                  </p>
+                </div>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900 shipping-option"
+              >
+                <input
+                  type="radio"
+                  name="shipping"
+                  value="express"
+                  class="mr-3"
+                  onchange="updateShipping()"
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Express (1-2 hari)</span>
+                    <span class="text-green-600 font-semibold">Rp 25.000</span>
+                  </div>
+                  <p class="text-sm text-gray-400">Pengiriman lebih cepat</p>
+                </div>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900 shipping-option"
+              >
+                <input
+                  type="radio"
+                  name="shipping"
+                  value="same_day"
+                  class="mr-3"
+                  onchange="updateShipping()"
+                />
+                <div class="flex-1">
+                  <div class="flex justify-between items-center">
+                    <span class="font-medium">Same Day (Hari ini)</span>
+                    <span class="text-green-600 font-semibold">Rp 35.000</span>
+                  </div>
+                  <p class="text-sm text-gray-400">Diantar hari yang sama</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Metode Pembayaran -->
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-credit-card text-purple-500 mr-2"></i>
+              Metode Pembayaran
+            </h2>
+            <div class="space-y-3">
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900"
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value="cod"
+                  class="mr-3"
+                  checked
+                />
+                <i class="fas fa-money-bill-wave text-green-500 mr-3"></i>
+                <span class="font-medium">Bayar di Tempat (COD)</span>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900"
+              >
+                <input
+                  type="radio"
+                  name="payment"
+                  value="bank_transfer"
+                  class="mr-3"
+                />
+                <i class="fas fa-university text-blue-500 mr-3"></i>
+                <span class="font-medium">Transfer Bank</span>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900"
+              >
+                <input type="radio" name="payment" value="gopay" class="mr-3" />
+                <i class="fas fa-wallet text-green-600 mr-3"></i>
+                <span class="font-medium">GoPay</span>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900"
+              >
+                <input type="radio" name="payment" value="ovo" class="mr-3" />
+                <i class="fas fa-mobile-alt text-purple-600 mr-3"></i>
+                <span class="font-medium">OVO</span>
+              </label>
+              <label
+                class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-gray-900"
+              >
+                <input type="radio" name="payment" value="dana" class="mr-3" />
+                <i class="fas fa-qrcode text-blue-600 mr-3"></i>
+                <span class="font-medium">DANA</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Voucher/Promo -->
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-tag text-green-500 mr-2"></i>
+              Voucher & Promo
+            </h2>
+            <div class="flex gap-3">
+              <input
+                type="text"
+                id="voucher-input"
+                placeholder="Masukkan kode voucher"
+                class="flex-1 px-4 py-2 text-gray-100 bg-gray-800 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              />
+              <button
+                onclick="applyVoucher()"
+                class="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-800 transition-colors"
+              >
+                Gunakan
+              </button>
+            </div>
+            <div
+              id="voucher-applied"
+              class="hidden mt-3 p-3 bg-green-50 border border-green-200 rounded-lg"
+            >
+              <div class="flex items-center justify-between">
+                <span class="text-green-800 font-medium"
+                  >Voucher "DISKON10" berhasil diterapkan!</span
+                >
+                <button
+                  onclick="removeVoucher()"
+                  class="text-green-500 hover:text-green-700"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar - Ringkasan Pesanan -->
+        <div class="lg:col-span-1">
+          <div class="bg-gray-800 rounded-lg shadow-sm p-6 sticky top-6">
+            <h3 class="text-lg font-semibold mb-4">Ringkasan Pesanan</h3>
+
+            <div class="space-y-3 mb-4">
+              <div class="flex justify-between">
+                <span class="text-gray-100">Subtotal Produk</span>
+                <span id="subtotal">Rp 0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-100">Ongkos Kirim</span>
+                <span id="shipping-cost">Rp 15.000</span>
+              </div>
+              <div
+                id="voucher-discount"
+                class="hidden flex justify-between text-green-600"
+              >
+                <span>Diskon Voucher</span>
+                <span id="discount-amount">-Rp 0</span>
+              </div>
+              <hr class="my-3" />
+              <div class="flex justify-between text-lg font-semibold">
+                <span>Total Pembayaran</span>
+                <span id="total-amount" class="text-green-500">Rp 0</span>
+              </div>
+            </div>
+
+            <button
+              onclick="processCheckout()"
+              class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+            >
+              Buat Pesanan
+            </button>
+
+            <div class="mt-4 text-xs text-gray-400 text-center">
+              Dengan melakukan pemesanan, Anda menyetujui
+              <a href="#" class="text-green-500">Syarat & Ketentuan</a> yang
+              berlaku
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal ganti alamat -->
+    <div
+      id="address-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-gray-800 rounded-lg max-w-md w-full mx-4 p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-lg font-semibold">Pilih Alamat</h3>
+          <button
+            onclick="closeAddressModal()"
+            class="text-gray-500 hover:text-gray-700"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="space-y-3">
+          <div
+            class="border rounded-lg p-3 cursor-pointer hover:bg-gray-900 address-item"
+            data-address="1"
+          >
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-medium">
+                  Nathanael Calvin
+                  <span class="text-xs bg-green-700 px-2 py-1 rounded"
+                    >Utama</span
+                  >
+                </p>
+                <p class="text-sm text-gray-300">+62 812-3456-7890</p>
+                <p class="text-sm text-gray-300 mt-1">
+                  Jl. Sudirman No. 123, RT 01/RW 02<br />Menteng, Jakarta Pusat,
+                  DKI Jakarta 10310
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="border rounded-lg p-3 cursor-pointer hover:bg-gray-900 address-item"
+            data-address="2"
+          >
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="font-medium">Nathanael Calvin</p>
+                <p class="text-sm text-gray-300">+62 812-3456-7890</p>
+                <p class="text-sm text-gray-300 mt-1">
+                  Jl. Thamrin No. 456, RT 05/RW 03<br />Tanah Abang, Jakarta
+                  Pusat, DKI Jakarta 10230
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          onclick="addNewAddress()"
+          class="w-full mt-4 border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-600 hover:border-green-500 hover:text-green-500 transition-colors"
+        >
+          <i class="fas fa-plus mr-2"></i>
+          Tambah Alamat Baru
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div
+      id="loading-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-gray-900 rounded-lg p-6 max-w-sm w-full mx-4 text-center">
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-b-2 border-green-500 mx-auto mb-4"
+        ></div>
+        <p class="text-gray-600">Memproses pesanan Anda...</p>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      id="success-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-gray-900 rounded-lg p-6 max-w-sm w-full mx-4 text-center">
+        <div
+          class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <i class="fas fa-check text-green-700 text-2xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Pesanan Berhasil!</h3>
+        <p class="text-gray-400 mb-4">
+          Pesanan Anda telah berhasil dibuat. Kami akan segera memproses pesanan
+          Anda.
+        </p>
+        <button
+          onclick="goToOrders()"
+          class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-900 transition-colors"
+        >
+          Lihat Pesanan
+        </button>
+      </div>
+    </div>
+
+    <script src="checkout_terbaru.js"></script>
+  </body>
+</html>

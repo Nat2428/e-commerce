@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BelanjaAja - Marketplace Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <!-- Top Bar -->
+        <div class="flex items-center justify-between py-3">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <div class="bg-blue-700 text-white p-2 rounded-lg">
+              <i class="fas fa-store text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-blue-700">BelanjaAja</h1>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="flex-1 max-w-2xl mx-8">
+            <div class="relative">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari produk impian kamu..."
+                class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+              />
+              <button
+                id="searchBtn"
+                class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-colors"
+              >
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cart & User -->
+          <div class="flex items-center space-x-4">
+            <button
+              id="cartBtn"
+              class="relative p-2 text-gray-600 hover:text-blue-700 transition-colors"
+            >
+              <i class="fas fa-shopping-cart text-2xl"></i>
+              <span
+                id="cartCount"
+                class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </button>
+            <div class="flex items-center space-x-2 text-gray-600">
+              <i class="fas fa-user"></i>
+              <span><a href="profile.html">Profile</a></span>
+            </div>
+          </div>
+        </div>
+
+        <!--------------------------------------- KATEGORIES ---------------------------------------->
+        <div class="border-t py-3">
+          <div class="flex space-x-6 overflow-x-auto">
+            <button
+              class="category-btn whitespace-nowrap px-4 py-2 text-gray-600 hover:text-blue-700 transition-colors font-medium"
+              data-category="all"
+            >
+              Semua Produk
+            </button>
+            <button
+              class="category-btn whitespace-nowrap px-4 py-2 text-gray-600 hover:text-blue-700 transition-colors"
+              data-category="electronics"
+            >
+              Elektronik
+            </button>
+            <button
+              class="category-btn whitespace-nowrap px-4 py-2 text-gray-600 hover:text-blue-700 transition-colors"
+              data-category="jewelery"
+            >
+              Perhiasan
+            </button>
+            <button
+              class="category-btn whitespace-nowrap px-4 py-2 text-gray-600 hover:text-blue-700 transition-colors"
+              data-category="men's clothing"
+            >
+              Fashion Pria
+            </button>
+            <button
+              class="category-btn whitespace-nowrap px-4 py-2 text-gray-600 hover:text-blue-700 transition-colors"
+              data-category="women's clothing"
+            >
+              Fashion Wanita
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--------------------------------------------------------------- IKLANNYA ------------------------------------------------------------------>
+    <main class="container mx-auto px-4 py-8">
+      <!-- Banner -->
+      <div
+        class="bg-gradient-to-r from-blue-700 to-blue-900 rounded-xl p-8 mb-8 text-white"
+      >
+        <div class="max-w-2xl">
+          <h2 class="text-3xl font-bold mb-4">Belanja Hemat Setiap Hari!</h2>
+          <p class="text-lg mb-6">
+            Temukan produk berkualitas dengan harga terbaik hanya di BelanjaAja
+          </p>
+          <button
+            class="bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+          >
+            Mulai Belanja
+          </button>
+        </div>
+      </div>
+
+      <!------------------------------------------------------- Filter & Sort ------ ---------------------------------->
+      <div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+        <div class="flex items-center space-x-4">
+          <span class="text-gray-600 font-medium">Filter:</span>
+          <select
+            id="sortSelect"
+            class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-700"
+          >
+            <option value="default">Urutkan</option>
+            <option value="price-low">Harga Terendah</option>
+            <option value="price-high">Harga Tertinggi</option>
+            <option value="rating">Rating Tertinggi</option>
+          </select>
+        </div>
+        <div id="resultCount" class="text-gray-600"></div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="text-center py-12">
+        <i class="fas fa-spinner fa-spin text-4xl text-blue-700"></i>
+        <p class="mt-4 text-gray-600">Loading produk...</p>
+      </div>
+
+      <!-- Products Grid -->
+      <div
+        id="productsGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden"
+      >
+        <!-- Product card template -->
+        <div
+          class="product-card border rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow"
+        >
+          <div class="relative">
+            <img src="" alt="" class="w-full h-48 object-cover" />
+            <button
+              class="wishlist-btn absolute top-2 right-2 p-2 bg-white rounded-full shadow-md hover:bg-gray-100 transition-colors"
+            >
+              <i class="far fa-heart text-gray-600"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-gray-900 mb-2 line-clamp-2"></h4>
+            <p class="text-green-600 font-semibold mb-3"></p>
+            <div class="flex gap-2">
+              <button
+                class="flex-1 bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-800 transition-colors"
+              >
+                Beli Sekarang
+              </button>
+              <button
+                class="flex-1 border border-blue-700 text-blue-700 py-2 rounded-lg hover:bg-blue-50 transition-colors"
+              >
+                + Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIF "PRODUK TIDAK DITEMUKAN" -->
+      <div id="noResults" class="text-center py-12 hidden">
+        <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">
+          Produk tidak ditemukan
+        </h3>
+        <p class="text-gray-500">
+          Coba gunakan kata kunci lain atau ubah filter pencarian
+        </p>
+      </div>
+    </main>
+
+    <!-- SIDEBAR KERANJANG -->
+    <div
+      id="cartSidebar"
+      class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50"
+    >
+      <div class="p-6 border-b">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xl font-bold">Keranjang Belanja</h2>
+          <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+        <div class="text-center text-gray-500 py-12">
+          <i class="fas fa-shopping-cart text-4xl mb-4"></i>
+          <p>Keranjang kosong</p>
+        </div>
+      </div>
+      <div id="cartFooter" class="border-t p-6 hidden">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-lg font-semibold">Total:</span>
+          <span id="cartTotal" class="text-xl font-bold text-blue-700"
+            >Rp 0</span
+          >
+        </div>
+        <button
+          class="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+        ><a href="./checkout.html">Beli Sekarang
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div
+      id="cartOverlay"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"
+    ></div>
+
+    <!-- Product Detail Modal -->
+    <div
+      id="productModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-xl max-w-4xl w-full max-h-full overflow-y-auto"
+      >
+        <div id="modalContent" class="p-6">
+          <!-- KONTEN AKAN MUNCUL DI SINI -->
+        </div>
+      </div>
+    </div>
+
+    <!------------------------------ Footer ----------------------------------------->
+    <footer class="bg-white border-t border-gray-200">
+        <!-- Main Footer -->
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- INFORMASI -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-blue-700 text-white p-2 rounded-lg">
+                            <i class="fas fa-store text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-700">BelanjaAja</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Marketplace online terpercaya untuk semua kebutuhan belanja Anda. Produk berkualitas, harga terbaik, dan pelayanan terdepan.
+                    </p>
+                    
+                    <!-- Social Media -->
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-pink-600 text-white rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-red-600 text-white rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-900">Link Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Tentang Kami</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Cara Belanja</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">FAQ</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Customer Service -->
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-900">Layanan Pelanggan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Pusat Bantuan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Hubungi Kami</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Lacak Pesanan</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Pengembalian & Refund</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Garansi Produk</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-blue-700 transition-colors text-sm">Lapor Masalah</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold text-gray-900">Kontak Kami</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-700 mt-1"></i>
+                            <div class="text-sm text-gray-600">
+                                <p>Jl. Sudirman No. 123</p>
+                                <p>Jakarta Pusat, 10220</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-blue-700"></i>
+                            <span class="text-sm text-gray-600">+62 21 1234 5678</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-blue-700"></i>
+                            <span class="text-sm text-gray-600">info@belanjaaja.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-blue-700"></i>
+                            <div class="text-sm text-gray-600">
+                                <p>Senin - Jumat: 08:00 - 17:00</p>
+                                <p>Sabtu - Minggu: 09:00 - 15:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment & Security -->
+        <div class="border-t border-gray-200 bg-gray-50">
+            <div class="container mx-auto px-4 py-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Payment Methods -->
+                    <div>
+                        <h5 class="text-sm font-semibold text-gray-900 mb-3">Metode Pembayaran</h5>
+                        <div class="flex flex-wrap gap-2">
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <i class="fab fa-cc-visa text-blue-600 text-xl"></i>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <i class="fab fa-cc-mastercard text-red-600 text-xl"></i>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-blue-600">BCA</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-red-600">BNI</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-blue-800">BRI</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-green-600">OVO</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-blue-500">DANA</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200">
+                                <span class="text-xs font-semibold text-red-500">LinkAja</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security & Certifications -->
+                    <div>
+                        <h5 class="text-sm font-semibold text-gray-900 mb-3">Keamanan & Sertifikasi</h5>
+                        <div class="flex flex-wrap gap-2">
+                            <div class="bg-white p-2 rounded border border-gray-200 flex items-center space-x-1">
+                                <i class="fas fa-shield-alt text-green-600"></i>
+                                <span class="text-xs font-semibold text-gray-600">SSL Secure</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200 flex items-center space-x-1">
+                                <i class="fas fa-check-circle text-blue-600"></i>
+                                <span class="text-xs font-semibold text-gray-600">Verified</span>
+                            </div>
+                            <div class="bg-white p-2 rounded border border-gray-200 flex items-center space-x-1">
+                                <i class="fas fa-award text-yellow-600"></i>
+                                <span class="text-xs font-semibold text-gray-600">ISO 27001</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-gray-200 bg-white">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
+                    <p class="text-sm text-gray-600">
+                        &copy; 2024 BelanjaAja. Semua hak cipta dilindungi.
+                    </p>
+                    <div class="flex space-x-4 text-xs text-gray-500">
+                        <a href="#" class="hover:text-blue-700 transition-colors">Kebijakan Privasi</a>
+                        <span>|</span>
+                        <a href="#" class="hover:text-blue-700 transition-colors">Syarat Layanan</a>
+                        <span>|</span>
+                        <a href="#" class="hover:text-blue-700 transition-colors">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="homepage.js"></script>
+  </body>
+</html>

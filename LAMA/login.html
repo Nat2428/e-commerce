@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <link href="./src/output.css" rel="stylesheet" />
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center bg-cover bg-center"
+    style="background-image: url('./GAMBAR/setup\ .jpg')"
+  >
+    <div class="bg-gray-800/90 backdrop-blur-lg p-8 rounded-2xl shadow-2xl w-full max-w-md text-white relative">
+      
+      <!-- Back button -->
+      <a href="createaccount.html" class="absolute left-4 top-4 text-blue-400 text-sm hover:underline transition-all hover:-translate-x-1">
+        ← Back
+      </a>
+
+      <h2 class="text-center text-2xl font-bold mb-6 mt-2">Login to your account</h2>
+
+      <!-- Social buttons -->
+      <div class="flex space-x-4 mb-6">
+        <button class="flex items-center justify-center space-x-2 flex-1 bg-white text-black font-semibold py-2 rounded-md hover:shadow-md transition">
+          <img src="./ICON/google (1).png" class="w-5 h-5" alt="Google" />
+          <span>Google</span>
+        </button>
+        <button class="flex items-center justify-center space-x-2 flex-1 bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition">
+          <img src="./ICON/facebook (1).png" class="w-5 h-5" alt="Facebook" />
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="flex items-center justify-center text-gray-300 mb-4">
+        <hr class="flex-grow border-gray-600" />
+        <span class="px-2 text-sm">OR</span>
+        <hr class="flex-grow border-gray-600" />
+      </div>
+
+      <!-- Form -->
+      <form>
+        <div class="mb-4">
+          <label class="block mb-1 text-sm">Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full bg-gray-900 text-white px-4 py-2 rounded-md border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all duration-300 focus:shadow-lg focus:shadow-blue-500/30"
+          />
+        </div>
+
+        <div class="mb-4 relative">
+          <label class="block mb-1 text-sm">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            class="w-full bg-gray-900 text-white px-4 py-2 rounded-md border border-gray-700 focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all duration-300 focus:shadow-lg focus:shadow-blue-500/30 pr-10"
+          />
+          <!-- Show/hide eye icon -->
+          <button type="button" onclick="togglePassword()" class="absolute top-9 right-3 text-gray-400 hover:text-white transition duration-200">
+            <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.458 12C3.732 7.943 7.522 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.478 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </button>
+
+          <div class="text-right mt-1 text-xs text-blue-400 hover:underline cursor-pointer">
+            Forgot?
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-md transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-blue-500/40"
+        >
+          <a href="/homepage_terbaru.html" id="login">LogIn</a>
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-400 mt-4">
+        Don't have an account?
+        <a href="./createaccount.html" class="text-blue-400 hover:underline">Create account</a>
+      </p>
+    </div>
+
+
+    <script src="login_regist.js">
+    </script>
+  </body>
+</html>
