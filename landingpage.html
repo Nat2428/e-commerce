@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BelanjaAja - Hemat dan Cepat</title>
+  <link rel="stylesheet" href="./output.css" />
+
+</head>
+<body class="bg-white text-gray-800 pt-20">
+<h1 class="text-3xl text-red-500 font-bold text-center">Test Tailwind Jalan!</h1>
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold text-indigo-600">BelanjaAja</h1>
+      <nav class="space-x-4 hidden md:block">
+        <a href="#promo" class="text-gray-700 hover:text-indigo-600 font-medium">Promo</a>
+        <a href="#contact" class="text-gray-700 hover:text-indigo-600 font-medium">Kontak</a>
+        <a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 transition">Mulai Belanja</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6">
+    <div class="text-center max-w-2xl">
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">BelanjaAja: Belanja Online Jadi Lebih Mudah</h1>
+      <p class="text-lg md:text-xl mb-8">Diskon besar, pengiriman cepat, dan produk berkualitas — semua ada di sini!</p>
+      <a href="#promo" class="bg-white text-blue-600 px-6 py-3 rounded-md font-semibold shadow-md hover:bg-gray-100 transition">Lihat Promo</a>
+    </div>
+  </section>
+
+  <!-- Promo -->
+  <section id="promo" class="py-20 bg-gray-100 px-6">
+    <div class="max-w-4xl mx-auto text-center flex flex-col items-center justify-center">
+      <h2 class="text-3xl font-bold mb-6">Promo Terbaik Minggu Ini</h2>
+      <p class="mb-8 text-lg text-gray-700">Jangan sampai ketinggalan penawaran terbatas dari BelanjaAja!</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-xl font-semibold mb-2">Diskon 50%</h3>
+          <p class="text-gray-600">Untuk produk fashion pilihan.</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-xl font-semibold mb-2">Gratis Ongkir</h3>
+          <p class="text-gray-600">Tanpa minimum belanja se-Indonesia!</p>
+        </div>
+        <div class="bg-white p-6 rounded shadow">
+          <h3 class="text-xl font-semibold mb-2">Flash Sale</h3>
+          <p class="text-gray-600">Setiap jam 12 siang & 8 malam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Seller -->
+  <section id="bestseller" class="py-20 bg-white px-6">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-8">Best Seller</h2>
+      <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <!-- Produk dari API akan dimasukkan di sini -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="contact" class="py-20 bg-white px-6">
+    <div class="max-w-2xl mx-auto text-center flex flex-col items-center justify-center">
+      <h2 class="text-3xl font-bold mb-4">Hubungi Kami</h2>
+      <p class="mb-6 text-gray-700">Punya pertanyaan? Kami siap bantu kapan aja!</p>
+      <a href="mailto:cs@belanjaaja.com" class="text-indigo-600 font-semibold underline hover:text-indigo-800">cs@belanjaaja.com</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-gray-500 text-sm bg-gray-100">
+    &copy; 2025 BelanjaAja. All rights reserved.
+  </footer>
+
+  <script src="landingpage.js"></script>
+</body>
+</html>

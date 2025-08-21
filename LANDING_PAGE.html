@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BelanjaAja</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <header class="bg-gray-800 py-4 px-6 sticky top-0 z-50">
+    <div class="flex justify-between items-center">
+      <h1 class="text-2xl font-bold">BelanjaAja</h1>
+      <div class="flex items-center space-x-6 text-lg">
+        <nav class="space-x-6">
+          <a href="#home" class="hover:text-blue-400">Home</a>
+          <a href="#products" class="hover:text-blue-400">Produk</a>
+          <a href="#contact" class="hover:text-blue-400">Kontak</a>
+        </nav>
+        <button id="cartBtn" class="relative">
+          🛒
+          <span id="cartCount" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-1">0</span>
+        </button>
+      </div>
+    </div>
+    
+  </header>
+
+  <!-- Banner Iklan -->
+  <section class="w-full h-[900px] bg-cover bg-center" style="background-image: url('./GAMBAR/IKLAN.jpg');">
+    <div class="max-w-screen-xl mx-auto h-full px-6 flex flex-col justify-center">
+      <div class="w-full md:w-1/2">
+        <h1 class="text-5xl md:text-6xl font-bold text-black mb-4 leading-tight">
+          Find Clothes<br />That Matches Your Style
+        </h1>
+        <p class="text-black mb-6 text-lg">
+          Belanja jadi lebih mudah, cepat, dan hemat! Semua produk terbaik ada di sini – tinggal klik, langsung sampai!
+        </p>
+      </div>
+  
+      <!-- Tombol di kanan -->
+      <div class="w-full flex justify-end">
+        <button class="bg-black text-white px-6 py-2 rounded-full font-semibold hover:bg-gray-800 transition"><a href="./Create_an_account.html">Belanja Sekarang</a>
+        </button>
+      </div>
+  
+      <!-- Info bawah -->
+      <div class="mt-16 flex flex-wrap gap-12 text-black text-sm">
+        <div><strong class="text-2xl">200+</strong><br />International Brands</div>
+        <div><strong class="text-2xl">2,000+</strong><br />High-Quality Products</div>
+        <div><strong class="text-2xl">30,000+</strong><br />Happy Customers</div>
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  <!-- Filters -->
+  <section id="products" class="py-12 px-4">
+    <div id="filterContainer" class="flex justify-center flex-wrap gap-4 mb-6">
+      <!-- Tombol Filter -->
+      <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-white" data-filter="all">All</button>
+      <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-white" data-filter="men's clothing">Men</button>
+      <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-white" data-filter="women's clothing">Women</button>
+      <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-white" data-filter="jewelery">Accessories</button>
+      <button class="filter-btn bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded text-white" data-filter="electronics">Electronics</button>
+    </div>
+  
+    <h2 class="text-3xl font-bold text-center mb-8">Produk</h2>
+    <div id="productContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <!-- Produk akan ditambahkan di sini -->
+    </div>
+  </section>
+  
+
+  
+  <!-- Cart Modal -->
+ 
+  <div id="cartModal" class="fixed inset-0 hidden items-center justify-center z-50">
+    <div class="bg-white text-black p-6 rounded-lg w-full max-w-md relative">
+      <button id="closeCart" class="absolute top-2 right-3 text-gray-600">✖</button>
+      <h2 class="text-xl font-bold mb-4">Keranjang Kamu</h2>
+      <ul id="cartItems" class="space-y-2 max-h-64 overflow-y-auto"></ul>
+      <div class="mt-4 font-bold">Total: $<span id="cartTotal">0.00</span></div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 bg-gray-800 bg-opacity-10 hidden items-center justify-center z-50">
+    <div class="bg-white text-black p-6 rounded-lg w-full max-w-xl relative">
+      <button id="closeDetail" class="absolute top-2 right-3 text-gray-600">✖</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+<footer class="bg-gray-800 text-white py-10 px-6 mt-12">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    
+    <!-- Brand -->
+    <div>
+      <h3 class="text-xl font-bold mb-4">BelanjaAja</h3>
+      <p class="text-sm text-gray-400">Belanja Pintar, Hidup Lebih Mudah.</p>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="text-lg font-semibold mb-3">Contact Me</h4>
+      <ul class="text-sm text-gray-400 space-y-2">
+        <li>Email: <a href="mailto:nathan.0070120@gmail.com" class="hover:text-blue-400">BelanjaAja@gmail.com</a></li>
+        <li>Phone: +62 812-3456-7890</li>
+        <li>Address: Jakarta, Indonesia</li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div>
+      <h4 class="text-lg font-semibold mb-3">Support</h4>
+      <ul class="text-sm text-gray-400 space-y-2">
+        <li><a href="#" class="hover:text-blue-400">Help Center</a></li>
+        <li><a href="#" class="hover:text-blue-400">Shipping Info</a></li>
+        <li><a href="#" class="hover:text-blue-400">Returns & Refunds</a></li>
+        <li><a href="#" class="hover:text-blue-400">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Media -->
+    <div>
+      <h4 class="text-lg font-semibold mb-3">Follow Us</h4>
+      <div class="flex space-x-4 text-2xl text-gray-400">
+        <a href="#" class="hover:text-blue-400">📘</a>
+        <a href="#" class="hover:text-blue-400">📸</a>
+        <a href="#" class="hover:text-blue-400">🐦</a>
+        <a href="#" class="hover:text-blue-400">🎥</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center text-gray-500 text-sm mt-8">
+    &copy; 2025 BelanjaAja. All rights reserved.
+  </div>
+</footer>
+
+
+  <script src="login_regist.js"></script>
+</body>
+</html>
